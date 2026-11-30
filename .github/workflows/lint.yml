@@ -1,0 +1,22 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          jq empty manifest.json
+          for f in rules.js content.js background.js popup.js; do node --check "$f"; done
+      - run: bash scripts/package.sh
+      - run: |
+          mkdir -p /tmp/lint && unzip -q dist/*.zip -d /tmp/lint
+          npx --yes web-ext@8 lint --source-dir /tmp/lint
