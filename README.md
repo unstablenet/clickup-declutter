@@ -59,9 +59,9 @@ This is a Firefox port of [netnis22work/clickup-declutter](https://github.com/ne
 | Add-on ID | n/a | `clickup-declutter@unstablenet` (needed for `storage.sync` and AMO) |
 | Site access | Always granted | Firefox lets users revoke it, so the popup checks and shows an **Allow** button |
 | File import/export | In the popup | Firefox closes a popup when a file dialog opens, so these buttons hand off to the full-tab version |
-| Shortcut settings | Opens `chrome://extensions/shortcuts` | Uses `commands.openShortcutSettings()` on Firefox 137+, or explains the `about:addons` path on older versions |
+| Shortcut settings | Opens `chrome://extensions/shortcuts` | Opens Firefox's shortcut manager with `commands.openShortcutSettings()` |
 | Toggle switches | Knob drawn with `::after` | Knob drawn with a background gradient, because Firefox doesn't render `::after` on `<input>` |
-| Minimum version | Chrome 105 | Firefox 128 (`:has()`, `color-mix()` and host permissions granted at install) |
+| Minimum version | Chrome 105 | Firefox 140 ESR, the first version that supports the `data_collection_permissions` key AMO requires |
 
 ## When ClickUp changes its UI
 Selectors live in [`rules.js`](rules.js), one line per item. The add-on notices when a rule stops finding its element and flags it in Settings. Fix that line (PRs welcome) or re-pick the element.

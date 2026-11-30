@@ -265,8 +265,8 @@ function renderSettings() {
   $('about').replaceChildren(`Declutter ${v} · `, gh, ' · ', privacy);
 }
 
-// Firefox 137+ can open its shortcut manager directly; older versions can't open
-// about:addons from an extension, so explain where it is instead.
+// Opens Firefox's shortcut manager (Firefox 137+, so always on the 140 minimum). If
+// that ever fails, explain where it is, since an extension can't open about:addons.
 $('change-shortcut').onclick = async () => {
   if (browser.commands.openShortcutSettings) {
     try { await browser.commands.openShortcutSettings(); window.close(); return; } catch {}
